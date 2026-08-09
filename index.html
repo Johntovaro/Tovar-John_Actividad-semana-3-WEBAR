@@ -5,23 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Macwash | Lavado premium de motos en WebAR</title>
+  <title>Macwash | Lavado Premium de Motos</title>
 
-  <script
-    type="module"
+  <script type="module"
     src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
   </script>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+  </script>
 
   <style>
-    :root {
-      --color-principal: #000000;
-      --color-secundario: #ffffff;
-      --color-gris: #eeeeee;
-      --color-promocion: #d71920;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,21 +24,25 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background-color: var(--color-secundario);
-      color: var(--color-principal);
-      line-height: 1.6;
+      background: #ffffff;
+      color: #111111;
     }
 
     header {
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      padding: 20px;
+      background: #000000;
+      color: #ffffff;
       text-align: center;
+      padding: 25px 15px;
     }
 
     header h1 {
-      font-size: 2rem;
-      letter-spacing: 3px;
+      font-size: 2.4rem;
+      letter-spacing: 4px;
+    }
+
+    header p {
+      margin-top: 5px;
+      color: #dddddd;
     }
 
     main {
@@ -54,104 +52,90 @@
 
     .producto {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 35px;
       align-items: center;
     }
 
     .visor {
-      min-height: 500px;
-      background-color: var(--color-gris);
-      border-radius: 18px;
+      width: 100%;
+      height: 520px;
+      background: #eeeeee;
+      border-radius: 20px;
       overflow: hidden;
       position: relative;
     }
 
     model-viewer {
+      display: block;
       width: 100%;
-      height: 500px;
-      background-color: var(--color-gris);
-    }
-
-    .ar-button {
-      position: absolute;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      border: none;
-      border-radius: 30px;
-      padding: 14px 24px;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
+      height: 100%;
+      background: #eeeeee;
     }
 
     .informacion h2 {
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       margin-bottom: 15px;
     }
 
     .descripcion {
       font-size: 1.05rem;
+      line-height: 1.6;
       margin-bottom: 20px;
     }
 
     .beneficios {
-      margin: 20px 0;
       padding-left: 22px;
+      line-height: 1.8;
+      margin-bottom: 25px;
     }
 
-    .precio-anterior {
-      color: #666666;
-      font-size: 1.1rem;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .precio-actual {
-      color: var(--color-promocion);
-      font-size: 2rem;
+    .promocion {
+      color: #d71920;
+      font-size: 1.8rem;
       font-weight: bold;
       margin-bottom: 20px;
     }
 
     .cta {
       display: inline-block;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      padding: 15px 28px;
-      border-radius: 30px;
+      padding: 15px 25px;
+      background: #d71920;
+      color: #ffffff;
       text-decoration: none;
+      border-radius: 30px;
       font-weight: bold;
-      transition: opacity 0.2s ease;
     }
 
     .cta:hover {
-      opacity: 0.8;
+      opacity: 0.85;
+    }
+
+    .datos {
+      margin-top: 20px;
+      line-height: 1.8;
     }
 
     .qr-section {
       margin-top: 45px;
       padding: 30px;
-      background-color: var(--color-gris);
-      border-radius: 18px;
+      background: #eeeeee;
+      border-radius: 20px;
       text-align: center;
     }
 
     #qrCode {
       display: flex;
       justify-content: center;
-      margin: 20px auto;
+      margin-top: 20px;
     }
 
     footer {
       margin-top: 40px;
       padding: 25px;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
       text-align: center;
+      background: #000000;
+      color: #ffffff;
     }
 
     @media (max-width: 800px) {
@@ -159,9 +143,7 @@
         grid-template-columns: 1fr;
       }
 
-      .visor,
-      model-viewer {
-        min-height: 400px;
+      .visor {
         height: 400px;
       }
 
@@ -176,31 +158,25 @@
 
   <header>
     <h1>MACWASH</h1>
-    <p>Lavado premium para motos</p>
+    <p>Lavado Premium para Motos</p>
   </header>
 
   <main>
+
     <section class="producto">
 
       <div class="visor">
 
         <model-viewer
-          src="modelo.glb"
-          alt="Modelo tridimensional relacionado con Macwash"
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          scale="auto"
+          src="./modelo.glb"
+          alt="Modelo 3D de Macwash"
           camera-controls
           auto-rotate
-          shadow-intensity="1.2"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          shadow-intensity="1"
           exposure="1"
           touch-action="pan-y">
-
-          <button class="ar-button" slot="ar-button" type="button">
-            Ver en mi espacio
-          </button>
-
         </model-viewer>
 
       </div>
@@ -217,16 +193,13 @@
 
         <ul class="beneficios">
           <li>Limpieza profunda y brillo superior.</li>
-          <li>Cuidado detallado en cada parte de la moto.</li>
-          <li>Productos especializados y atención de calidad.</li>
-          <li>Beneficios exclusivos para clientes frecuentes.</li>
+          <li>Cuidado detallado de cada parte de la moto.</li>
+          <li>Productos especializados.</li>
+          <li>Atención de calidad.</li>
+          <li>Beneficios para clientes frecuentes.</li>
         </ul>
 
-        <p class="precio-anterior">
-          Promoción de lanzamiento
-        </p>
-
-        <p class="precio-actual">
+        <p class="promocion">
           20% de descuento en tu primer lavado premium.
         </p>
 
@@ -238,11 +211,11 @@
           ¡Agenda tu lavado premium hoy!
         </a>
 
-        <p style="margin-top: 20px;">
+        <div class="datos">
           <strong>WhatsApp:</strong> 300 349 1111<br>
           <strong>Dirección:</strong> Cra 102 #69-19<br>
           <strong>Correo:</strong> tovarortizje@gmail.com
-        </p>
+        </div>
 
       </div>
 
@@ -253,8 +226,8 @@
       <h2>Explora Macwash desde tu celular</h2>
 
       <p>
-        Escanea el código QR para abrir la experiencia y usar la realidad
-        aumentada desde un dispositivo compatible.
+        Escanea el código QR para abrir la experiencia WebAR
+        desde un dispositivo compatible.
       </p>
 
       <div id="qrCode"></div>
@@ -264,11 +237,11 @@
   </main>
 
   <footer>
-    <p>Macwash · Experiencia comercial WebAR</p>
+    Macwash · Experiencia comercial WebAR
   </footer>
 
   <script>
-    new QRCode(document.querySelector("#qrCode"), {
+    new QRCode(document.getElementById("qrCode"), {
       text: window.location.href,
       width: 180,
       height: 180,
